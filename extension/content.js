@@ -11,6 +11,10 @@
  */
 const DEFAULTS = { apiBase: 'http://127.0.0.1:8787', enabled: true, foldRead: true };
 const ANSWER_SEL = '.AnswerItem, .List-item[data-za-detail-view-path-module="AnswerItem"]';
+// Only reuse a server-confirmed result for the lifetime of this page.
+const pageResults = new Map();
+const inFlight = new Set();
+const expandedNodes = new WeakSet();
 
 const getSettings = async () => ({ ...DEFAULTS, ...(await chrome.storage.local.get(DEFAULTS)) });
 
@@ -86,6 +90,7 @@ async function post(path, payload, settings) {
 
 /* ---------------------------------------------------------------------- fold */
 function fold(node, info) {
+  if (expandedNodes.has(node)) return;
   node.classList.add('ns-folded');
   if (node.querySelector('.ns-foldbar')) return;
   const bar = document.createElement('div');
@@ -94,6 +99,7 @@ function fold(node, info) {
     <button class="ns-show">仍要展开</button>
     <button class="ns-track">查看记忆</button>`;
   bar.querySelector('.ns-show').addEventListener('click', () => {
+    expandedNodes.add(node);
     node.classList.remove('ns-folded');
     bar.remove();
   });
@@ -113,13 +119,14 @@ async function scan() {
   for (const a of answers) {
     const norm = normalize(a.html);
     const hash = await sha256(norm);
-    const known = cache[a.answerId];
+    const known = pageResults.get(a.answerId);
 
     if (known && known.hash === hash) {
-      if (settings.foldRead) fold(a.node, a);
+      if (settings.foldRead && known.fold) fold(a.node, a);
       continue;
     }
-    cache[a.answerId] = { hash, at: Date.now() };
+    if (inFlight.has(a.answerId)) continue;
+    inFlight.add(a.answerId);
     try {
       const out = await post('/api/read', {
         answer_id: a.answerId,
@@ -131,17 +138,24 @@ async function scan() {
         excerpt: a.text.slice(0, 300),
         source: 'extension',
       }, settings);
-      if (out.is_new === false && out.hidden && settings.foldRead) fold(a.node, a);
+      const shouldFold = out.is_new === false && out.hidden;
+      pageResults.set(a.answerId, { hash, fold: shouldFold });
+      cache[a.answerId] = { hash, at: Date.now() };
+      if (shouldFold && settings.foldRead) fold(a.node, a);
       if (out.change && out.change.kind === 'substantive') {
         a.node.classList.add('ns-updated');
-        const tag = document.createElement('div');
-        tag.className = 'ns-update-tag';
-        tag.textContent = `此回答已更新：${out.change.reason}`;
-        a.node.prepend(tag);
+        if (!a.node.querySelector('.ns-update-tag')) {
+          const tag = document.createElement('div');
+          tag.className = 'ns-update-tag';
+          tag.textContent = `此回答已更新：${out.change.reason}`;
+          a.node.prepend(tag);
+        }
       }
     } catch (err) {
-      // backend offline: stay silent, keep local cache only
+      // Retry on the next scan; an unsent read must never enter the cache.
       console.debug('[NewSight] backend unavailable', err.message);
+    } finally {
+      inFlight.delete(a.answerId);
     }
   }
   await chrome.storage.local.set({ fp: cache });

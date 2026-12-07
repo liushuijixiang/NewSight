@@ -299,7 +299,7 @@ async function openReader(item) {
   document.querySelector('.shell').classList.remove('no-reader');
   const doc = $('#reader-doc');
   doc.hidden = false;
-  doc.innerHTML = '<p class="doc-notice">正在载入正文…（摘要之外会用直答补全完整回答）</p>';
+  doc.innerHTML = '<p class="doc-notice">正在载入回答…</p>';
   try {
     if (item.kind === 'external') await renderExternalReader(item);
     else await renderAnswerReader(item.id);
@@ -346,13 +346,11 @@ function closeReader() {
   document.querySelectorAll('.entry.is-active').forEach((n) => n.classList.remove('is-active'));
 }
 
-async function renderAnswerReader(answerId) {
-  // expand=1: if we only hold an excerpt, the backend synthesises a full answer
-  // via the official 直答 API. If that is slow or fails, fall back to the excerpt
-  // so the panel always shows something instead of hanging on "loading".
+async function renderAnswerReader(answerId, expand = false) {
+  // Generated content is requested only when the user explicitly asks for it.
   let data;
   try {
-    data = await api('/api/answer/' + encodeURIComponent(answerId) + '?expand=1',
+    data = await api('/api/answer/' + encodeURIComponent(answerId) + (expand ? '?expand=1' : ''),
       { timeout: 18000 });
   } catch (e) {
     data = await api('/api/answer/' + encodeURIComponent(answerId), { timeout: 8000 });
@@ -476,10 +474,10 @@ function renderReaderFoot(data) {
       onclick: async (e) => {
         const btn = e.currentTarget;
         btn.disabled = true; btn.textContent = '直答生成中…';
-        try { await renderAnswerReader(data.answer_id); }
-        catch (err) { toast('展开失败：' + err.message); btn.disabled = false; btn.textContent = '用直答展开全文'; }
+        try { await renderAnswerReader(data.answer_id, true); }
+        catch (err) { toast('生成失败：' + err.message); btn.disabled = false; btn.textContent = '生成直答解读'; }
       },
-    }, '用直答展开全文'));
+    }, '生成直答解读'));
   }
   if (data.read) {
     foot.append(el('button', {
@@ -572,7 +570,7 @@ async function recordReadSilently(data) {
         title: data.title || '',
         url: data.url || '',
         author: data.author || '',
-        excerpt: (data.text || '').slice(0, 300),
+        excerpt: (data.content_kind === 'zhida' ? (data.original_excerpt || '') : (data.text || '')).slice(0, 300),
       }),
     });
     // Read now -> remove the row from the main list immediately (no reload race).

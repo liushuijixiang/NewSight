@@ -50,6 +50,18 @@ def test_reader_prefers_full_body_when_present(env):
     assert '扩展' in data['notice']
 
 
+def test_cached_generated_text_requires_explicit_expansion(env):
+    client, main = env
+    seed(main, 'generated', body='[zhida]生成的解读')
+    original = client.get('/api/answer/generated').json()
+    assert original['text'] == '这是摘要正文'
+    assert original['content_kind'] == 'excerpt'
+    expanded = client.get('/api/answer/generated?expand=1').json()
+    assert expanded['text'] == '生成的解读'
+    assert expanded['content_kind'] == 'zhida'
+    assert expanded['original_excerpt'] == '这是摘要正文'
+
+
 def test_reader_unknown_answer_is_404(env):
     client, _ = env
     assert client.get('/api/answer/nope').status_code == 404

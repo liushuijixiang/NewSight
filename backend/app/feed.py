@@ -142,7 +142,7 @@ class FeedService:
             qs = score_answer(a, settings=self.s, now_ts=now(), read_corpus=corpus)
             existed = self.db.query_one("SELECT 1 FROM answers_seen WHERE answer_id=?",
                                         (a.answer_id,))
-            if qs.score >= self.s.reactivation_quality:
+            if not existed and qs.score >= self.s.reactivation_quality:
                 quality_hit = True
             self.db.execute(
                 """INSERT INTO answers_seen(answer_id, question_id, topic_id, author, title,

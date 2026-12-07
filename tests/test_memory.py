@@ -132,6 +132,16 @@ def test_scene3_clear_wipes_everything(memory: ReadMemory, db):
     assert db.query("SELECT * FROM answer_snapshots") == []
 
 
+def test_rehide_resurfaced_answer_updates_fold_state(memory: ReadMemory):
+    memory.record_read(_answer(), body=BODY_V1)
+    updated = BODY_V1 + ('新增实质内容和数据。' * 30)
+    assert memory.record_read(_answer(), body=updated).change.substantive
+    assert not memory.should_fold('a1')
+    assert memory.rehide('a1')
+    assert memory.should_fold('a1')
+    assert memory.get('a1')['update_state'] == 'read'
+
+
 # ----------------------------------------------------------- fingerprint unit
 def test_fingerprint_ignores_punctuation_and_markup():
     a = fingerprint("这是一段文字，包含标点。")

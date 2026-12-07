@@ -149,7 +149,8 @@ class ReadMemory:
 
     def rehide(self, answer_id: str) -> bool:
         cur = self.db.execute(
-            "UPDATE read_answers SET hidden=1, manually_restored=0 WHERE answer_id=?",
+            "UPDATE read_answers SET hidden=1, manually_restored=0, "
+            "update_state='read', last_change_kind='none' WHERE answer_id=?",
             (answer_id,))
         return cur.rowcount > 0
 
@@ -176,9 +177,7 @@ class ReadMemory:
         row = self.get(answer_id)
         if not row:
             return False
-        if row["manually_restored"]:
-            return False
-        return row["last_change_kind"] != CHANGE_SUBSTANTIVE
+        return bool(row["hidden"]) and not bool(row["manually_restored"])
 
     def list(self, *, include_hidden: bool = True, limit: int = 200,
              offset: int = 0) -> list[dict]:

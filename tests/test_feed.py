@@ -8,8 +8,24 @@ from backend.app.db import Database, now
 from backend.app.feed import FeedService
 from backend.app.memory import ReadMemory
 from backend.app.quality import Answer
+from backend.app.quality import QualityScore
+from backend.app.zhihu_api import ApiResult
 
 NOW = int(time.time())
+
+
+def test_existing_answer_does_not_reactivate_stale_topic(feed, db, topics, monkeypatch):
+    topics.upsert(topic_id='123', title='A topic')
+    _seed_answer(db, '456', '123', 0.9, 'A', 'Existing answer')
+    db.execute("UPDATE topics SET state='STALE' WHERE topic_id='123'")
+    result = ApiResult({'Data': {'Items': [{
+        'ContentID': '456', 'Url': 'https://www.zhihu.com/question/123/answer/456',
+        'ContentText': 'Existing answer', 'Title': 'A topic',
+    }]}}, 'live', 'search')
+    monkeypatch.setattr(feed.client, 'zhihu_search', lambda *args, **kwargs: result)
+    monkeypatch.setattr('backend.app.feed.score_answer', lambda a, **kwargs: QualityScore(a.answer_id, 0.9, 'A'))
+    feed.ingest_question('123', 'A topic')
+    assert topics.get('123')['state'] == 'STALE'
 
 
 def _seed_answer(db: Database, aid: str, qid: str, quality: float, grade: str,

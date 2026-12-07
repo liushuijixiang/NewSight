@@ -80,23 +80,20 @@ def register(app, db, memory, topics, client=None):
         row = db.query_one('SELECT * FROM answers_seen WHERE answer_id=?', (answer_id,))
         if row is None:
             raise HTTPException(404, 'answer not found')
-        full = clean(row.get('body'))
+        stored = row.get('body') or ''
+        generated_body = stored.startswith('[zhida]')
+        full = clean(stored) if not generated_body else ''
         source_kind = 'body' if full else 'excerpt'
 
         # On demand, synthesise a full answer via 直答 when we only hold an excerpt.
         if not full and expand and client is not None:
-            generated = expand_with_zhida(client, row.get('title') or '')
+            generated = stored[len('[zhida]'):] if generated_body else expand_with_zhida(client, row.get('title') or '')
             if generated:
                 db.execute(
                     "UPDATE answers_seen SET body=? WHERE answer_id=?",
                     ('[zhida]' + generated, answer_id))
                 full = generated
                 source_kind = 'zhida'
-
-        stored = row.get('body') or ''
-        if stored.startswith('[zhida]'):
-            full = stored[len('[zhida]'):]
-            source_kind = 'zhida'
 
         text = full or clean(row.get('excerpt'))
         notice = {'zhida': ZHIDA_NOTICE, 'body': FULL_NOTICE}.get(source_kind, EXCERPT_NOTICE)
@@ -109,6 +106,7 @@ def register(app, db, memory, topics, client=None):
             'author': row.get('author'),
             'url': row.get('url'),
             'text': text,
+            'original_excerpt': clean(row.get('excerpt')),
             'is_excerpt': source_kind == 'excerpt',
             'content_kind': source_kind,
             'can_expand': source_kind == 'excerpt' and client is not None,
