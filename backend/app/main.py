@@ -256,6 +256,11 @@ def record_read(payload: ReadPayload) -> dict:
                author=payload.author, content_type="Answer")
     outcome = memory.record_read(a, body=payload.body or payload.excerpt,
                                  source=payload.source)
+    if payload.source == 'extension' and payload.body:
+        # The extension sends normalized text from the page the user viewed.
+        # Keep it with an already-known answer so the inline reader can use it.
+        db.execute('UPDATE answers_seen SET body=? WHERE answer_id=?',
+                   (payload.body, payload.answer_id))
     if qid:
         total = db.query_one("SELECT COUNT(*) c FROM answers_seen WHERE topic_id=?",
                              (qid,))

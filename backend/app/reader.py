@@ -10,7 +10,7 @@ from fastapi import HTTPException
 from .fingerprint import strip_markup
 
 EXCERPT_NOTICE = '官方搜索接口只返回正文摘要，这里展示的是摘要而非完整回答；完整内容请用“在知乎打开”。'
-FULL_NOTICE = '正文来自你在知乎页面上读取到的完整回答（由扩展在本机上报）。'
+FULL_NOTICE = '正文来自扩展在知乎页面采集并归一化后的文本，原文格式及图片可能未保留。'
 
 
 def ensure_schema(db):

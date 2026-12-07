@@ -62,6 +62,19 @@ def test_cached_generated_text_requires_explicit_expansion(env):
     assert expanded['original_excerpt'] == '这是摘要正文'
 
 
+def test_extension_read_makes_captured_body_available_to_reader(env):
+    client, main = env
+    seed(main, 'from_extension')
+    response = client.post('/api/read', json={
+        'answer_id': 'from_extension', 'question_id': 'q1',
+        'body': '扩展采集的正文内容', 'source': 'extension',
+    })
+    assert response.status_code == 200
+    data = client.get('/api/answer/from_extension').json()
+    assert data['content_kind'] == 'body'
+    assert data['text'] == '扩展采集的正文内容'
+
+
 def test_reader_unknown_answer_is_404(env):
     client, _ = env
     assert client.get('/api/answer/nope').status_code == 404
