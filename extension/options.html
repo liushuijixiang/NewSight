@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>NewSight 设置</title>
+<style>
+  body { max-width: 520px; margin: 40px auto; padding: 0 20px; background: #fbfaf8;
+    color: #1c1b1a; font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 17px; margin-bottom: 4px; }
+  p.lead { color: #8a857c; font-size: 12.5px; margin-top: 0; }
+  label { display: block; margin: 16px 0 4px; font-size: 12.5px; color: #4a4741; }
+  input[type="text"] { width: 100%; padding: 7px 9px; border: 1px solid #e6e2da;
+    border-radius: 5px; font: inherit; font-size: 13px; background: #fff; }
+  .check { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 13px; }
+  button { margin-top: 18px; padding: 7px 16px; border: 1px solid #1f5d8c; border-radius: 5px;
+    background: #1f5d8c; color: #fff; font: inherit; cursor: pointer; }
+  .note { font-size: 12px; color: #8a857c; margin-top: 22px; border-top: 1px solid #e6e2da;
+    padding-top: 12px; }
+  #saved { color: #2f6b46; font-size: 12.5px; margin-left: 10px; }
+</style>
+</head>
+<body>
+  <h1>知新 NewSight 设置</h1>
+  <p class="lead">阅读记忆只存在本机浏览器与本地 SQLite，不会上传到任何服务器。</p>
+
+  <label for="apiBase">本地服务地址</label>
+  <input type="text" id="apiBase" placeholder="http://127.0.0.1:8787" />
+
+  <div class="check"><input type="checkbox" id="enabled" /><label for="enabled" style="margin:0">启用页面扫描</label></div>
+  <div class="check"><input type="checkbox" id="foldRead" /><label for="foldRead" style="margin:0">自动折叠已读且未实质更新的回答</label></div>
+
+  <button id="save">保存</button><span id="saved"></span>
+
+  <p class="note">
+    扩展只读取你当前正在浏览的知乎页面正文，用于在本地计算内容指纹。
+    它不读取、不保存你的 Cookie、登录态或任何认证信息，也不做任何自动点赞、关注或发布操作。
+  </p>
+  <script src="options.js"></script>
+</body>
+</html>

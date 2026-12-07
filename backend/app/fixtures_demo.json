@@ -1,0 +1,146 @@
+{
+  "_note": "Hand-written demo data. NOT scraped from Zhihu. Every row is loaded with data_source='fixture' so the UI shows the 测试样本 badge.",
+  "questions": [
+    {
+      "topic_id": "fixture-q-cost",
+      "title": "如何看待国产大模型把推理成本打到十分之一？",
+      "origin": "hot_list",
+      "answers": [
+        {
+          "answer_id": "fixture-a-cost-1",
+          "author": "量化研究员老周",
+          "authority": "2",
+          "votes": 1840,
+          "comments": 212,
+          "text": "把这次的价格变化拆开看，降的不是单价而是激活参数。根据官方技术报告（https://example.org/report ）与两次独立复现（https://example.org/bench-a 、https://example.org/bench-b ），同规模下每百万 token 成本从 3.2 美元降到 0.31 美元，降幅 90.3%；但这是 32k 上下文、batch=1 的口径，长上下文场景只降到 0.87 美元。我复现了其中三个测试点，结论与报告一致。"
+        },
+        {
+          "answer_id": "fixture-a-cost-2",
+          "author": "某厂推理工程师",
+          "authority": "3",
+          "votes": 620,
+          "comments": 87,
+          "text": "补充一个工程视角：真正的瓶颈不在算力而在显存带宽。我们线上把 batch 从 8 提到 32，吞吐只涨了 1.4 倍，因为 KV cache 把 L2 打满了。参考 https://example.org/kv-cache 。另外报告里 0.31 美元那档没算冷启动，实测加上预热实际是 0.38 美元。"
+        },
+        {
+          "answer_id": "fixture-a-cost-3",
+          "author": "路人甲",
+          "authority": "4",
+          "votes": 7200,
+          "comments": 340,
+          "text": "简单说就是便宜了，利好普通人。"
+        },
+        {
+          "answer_id": "fixture-a-cost-4",
+          "author": "转发机器人",
+          "authority": "4",
+          "votes": 2100,
+          "comments": 61,
+          "text": "刚看到新闻，随手转发一下。"
+        }
+      ],
+      "state": "ACTIVE",
+      "read_coverage": 0.25,
+      "read_answers_count": 1,
+      "external_heat": 0.0,
+      "reasons": [
+        "近 3 小时内仍有有效新内容",
+        "本轮新增 4 条达到质量门槛的回答"
+      ]
+    },
+    {
+      "topic_id": "fixture-q-read",
+      "title": "某车企海外产能转移的真实瓶颈是什么？",
+      "origin": "hot_list",
+      "answers": [
+        {
+          "answer_id": "fixture-a-read-1",
+          "author": "产业观察者",
+          "authority": "2",
+          "votes": 960,
+          "comments": 118,
+          "text": "这个问题我在 2024 年跟过一整年。核心结论：产能爬坡的瓶颈是模具不是总装，单条冲压线改造需要 9 个月，期间现金流缺口约 4 亿美元（公司公告第 47 页）。附三份财报的对照表与 https://example.org/filing 。"
+        },
+        {
+          "answer_id": "fixture-a-read-2",
+          "author": "匿名用户",
+          "authority": "3",
+          "votes": 410,
+          "comments": 55,
+          "text": "从关税转嫁率看，2018 年钢铝关税的实证转嫁率约 0.7，这次大概率类似。参考文献见 https://example.org/tariff-study 。"
+        }
+      ],
+      "state": "EXHAUSTED",
+      "read_coverage": 0.95,
+      "read_answers_count": 2,
+      "external_heat": 0.0,
+      "reasons": [
+        "已读覆盖 95% ≥ 70%，高质量内容基本读完"
+      ]
+    },
+    {
+      "topic_id": "fixture-q-radar",
+      "title": "后量子密码迁移对普通网站意味着什么？",
+      "origin": "radar",
+      "answers": [
+        {
+          "answer_id": "fixture-a-radar-1",
+          "author": "安全研究员",
+          "authority": "1",
+          "votes": 320,
+          "comments": 74,
+          "text": "后量子迁移的真实成本被低估了。我们用 hybrid X25519MLKEM768 在边缘节点做了压测：握手延迟增加 1.8 ms，包体积增加 1.2 KB，TLS 会话恢复率下降 6%。完整数据与脚本在 https://example.org/pq-bench ，与 Cloudflare 博客给出的量级一致。"
+        },
+        {
+          "answer_id": "fixture-a-radar-2",
+          "author": "运维老兵",
+          "authority": "3",
+          "votes": 96,
+          "comments": 21,
+          "text": "补充：证书链变长会触发部分老客户端的 MTU 问题，我们在 Android 7 上踩过。"
+        }
+      ],
+      "state": "REACTIVATED",
+      "read_coverage": 0.55,
+      "read_answers_count": 2,
+      "external_heat": 0.83,
+      "reasons": [
+        "外部出现新事件（热度 0.83），旧话题被重新激活",
+        "出现新的高质量回答（均分 0.78 ≥ 0.68）"
+      ]
+    }
+  ],
+  "substantive_update_suffix": "\n更新：补一组 TLS 1.3 下的对照实验，握手延迟增加降到 0.9 ms，因为 resumption 命中率恢复到 94%。数据已上传 https://example.org/pq-bench-v2 ，与初版结论有两处出入，前一段的 6% 是没开 session ticket 的结果。",
+  "external_events": [
+    {
+      "event_id": "fixture-ext-pq",
+      "title": "Cloudflare will be fully post-quantum in 2027",
+      "category": "tech_ai",
+      "source_name": "Hacker News",
+      "source_url": "https://example.org/hn-pq",
+      "age_hours": 4,
+      "importance": 0.87,
+      "corroborations": 2,
+      "zhihu_covered": 0,
+      "linked_topic": "fixture-q-radar",
+      "best_quality": 0.71,
+      "injected": 1,
+      "decision": "inject|站内已存在相关且高质量的回答（安全研究员，质量 0.71/A），且该事件未出现在知乎热榜|post-quantum Cloudflare 2027"
+    },
+    {
+      "event_id": "fixture-ext-quit",
+      "title": "I quit big tech to build with AI",
+      "category": "tech_ai",
+      "source_name": "Hacker News",
+      "source_url": "https://example.org/hn-quit",
+      "age_hours": 9,
+      "importance": 0.62,
+      "corroborations": 1,
+      "zhihu_covered": 0,
+      "linked_topic": null,
+      "best_quality": 0.46,
+      "injected": 0,
+      "decision": "reject|外部热点存在，但站内最佳相关回答质量仅 0.46（门槛 0.62），不强行进入热榜|quit big tech build AI"
+    }
+  ]
+}

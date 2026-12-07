@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root { --ink:#1c1b1a; --ink2:#4a4741; --ink3:#8a857c; --rule:#e6e2da; --bg:#fbfaf8; }
+  body { width: 292px; margin: 0; padding: 14px 16px 16px; background: var(--bg);
+    color: var(--ink); font: 13px/1.55 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 14px; margin: 0 0 2px; letter-spacing: .2px; }
+  .sub { color: var(--ink3); font-size: 11px; margin: 0 0 12px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 3px 0; color: var(--ink2); }
+  .row b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 10px 0; }
+  button { width: 100%; padding: 6px 10px; margin-top: 6px; border: 1px solid var(--rule);
+    border-radius: 5px; background: #fff; font: inherit; font-size: 12px; cursor: pointer; color: var(--ink2); }
+  button:hover { border-color: var(--ink3); color: var(--ink); }
+  button.primary { background: #1f5d8c; border-color: #1f5d8c; color: #fff; }
+  #status { font-size: 11px; color: var(--ink3); margin-top: 8px; word-break: break-all; }
+  .pill { display:inline-block; font: 500 10px/1 ui-monospace, monospace; padding: 2px 5px;
+    border-radius: 3px; background: #eaf1f6; color: #1f5d8c; }
+</style>
+</head>
+<body>
+  <h1>知新 NewSight</h1>
+  <p class="sub">阅读记忆只保存在本机</p>
+  <div class="row"><span>当前页面</span><b id="page">—</b></div>
+  <div class="row"><span>本页回答</span><b id="answers">—</b></div>
+  <div class="row"><span>已折叠</span><b id="folded">—</b></div>
+  <hr />
+  <div class="row"><span>后端</span><span id="backend" class="pill">检测中</span></div>
+  <div class="row"><span>已读总数</span><b id="total">—</b></div>
+  <div class="row"><span>因更新重现</span><b id="resurfaced">—</b></div>
+  <button class="primary" id="scan">重新扫描本页</button>
+  <button id="open">打开 NewSight 热榜</button>
+  <button id="options">设置</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

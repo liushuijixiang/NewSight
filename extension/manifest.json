@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "知新 NewSight · 阅读记忆",
+  "version": "0.1.0",
+  "description": "把你在知乎读过的回答记在本地，只提醒你真正的新信息。",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://www.zhihu.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "NewSight", "default_popup": "popup.html" },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhihu.com/question/*", "https://www.zhihu.com/answer/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

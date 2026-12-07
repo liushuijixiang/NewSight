@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>知新 NewSight</title>
+<meta name="description" content="基于阅读记忆的智能知乎热榜：告诉你还不知道什么。" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="word">知新<em>NewSight</em></span>
+    </div>
+    <p class="tagline">告诉你还不知道什么，<br/>以及此刻什么值得知道。</p>
+
+    <nav class="nav-group" id="nav-views" aria-label="视角"></nav>
+
+    <nav class="nav-group" aria-label="记忆与画像">
+      <p class="nav-title">你的知识缺口</p>
+      <button class="nav-item" data-view="profile" id="nav-profile">
+        <span>阅读画像</span><span class="count">P2</span>
+      </button>
+      <button class="nav-item" data-view="links" id="nav-links">
+        <span>知识关联</span><span class="count">P2</span>
+      </button>
+      <button class="nav-item" data-view="read">
+        <span>已读与更新</span><span class="count" id="cnt-read">–</span>
+      </button>
+      <button class="nav-item" data-view="filtered">
+        <span>被过滤内容</span><span class="count" id="cnt-filtered">–</span>
+      </button>
+    </nav>
+
+    <div class="rail-foot" id="rail-stats"></div>
+  </aside>
+
+  <section class="main" id="main-col">
+    <header class="topbar">
+      <div class="topbar-head">
+        <h1 id="view-title">最新发现</h1>
+        <p class="view-hint" id="view-hint"></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="seg" id="sort-seg" role="group" aria-label="排序">
+          <button data-sort="rank" aria-pressed="true">综合</button>
+          <button data-sort="freshness" aria-pressed="false">新鲜度</button>
+          <button data-sort="information_gain" aria-pressed="false">信息增量</button>
+          <button data-sort="quality" aria-pressed="false">质量</button>
+          <button data-sort="topic" aria-pressed="false">话题</button>
+        </div>
+        <button class="btn" id="btn-refresh">同步热榜</button>
+        <button class="btn primary" id="btn-radar">扫描外部热点</button>
+      </div>
+    </header>
+
+    <div class="feed-notice" id="notice"></div>
+    <ul class="entries" id="entries"></ul>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <aside class="reader" id="reader" aria-live="polite">
+    <article class="reader-doc" id="reader-doc" hidden></article>
+  </aside>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <header>
+      <h2 id="sheet-title">详情</h2>
+      <button class="btn ghost" id="sheet-close">关闭</button>
+    </header>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

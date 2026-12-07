@@ -1,0 +1,39 @@
+/* Folding styles: read answers fade rather than disappear. */
+.AnswerItem.ns-folded .RichText,
+.AnswerItem.ns-folded .ContentItem-meta,
+.AnswerItem.ns-folded .RichContent-inner,
+.List-item.ns-folded .RichText {
+  display: none !important;
+}
+
+.AnswerItem.ns-folded,
+.List-item.ns-folded {
+  min-height: 34px;
+}
+
+.ns-foldbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 2px;
+  font: 12px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #8a857c;
+  border-bottom: 1px dashed #e6e2da;
+}
+.ns-foldbar span::before { content: "✓"; margin-right: 6px; color: #2f6b46; }
+.ns-foldbar button {
+  border: 0; background: none; padding: 0; cursor: pointer;
+  color: #1f5d8c; font-size: 12px;
+}
+.ns-foldbar button:hover { text-decoration: underline; }
+.ns-foldbar .ns-track { color: #a7a29a; }
+
+.ns-update-tag {
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border-left: 2px solid #9a5b16;
+  background: #fbf1e2;
+  font: 12px/1.5 -apple-system, "PingFang SC", sans-serif;
+  color: #9a5b16;
+}
+.AnswerItem.ns-updated { box-shadow: inset 2px 0 0 #9a5b16; }

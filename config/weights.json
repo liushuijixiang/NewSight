@@ -1,0 +1,125 @@
+{
+  "quality": {
+    "freshness": 0.1905,
+    "information_gain": 0.381,
+    "evidence": 0.2143,
+    "author": 0.119,
+    "discussion": 0.0952,
+    "calibration": "grid-search + prior shrinkage, n=18 docs, spearman=+0.782 (votes-only -0.683); small-sample, treat as prior-informed not fitted"
+  },
+  "experiment": {
+    "n_docs": 18,
+    "grid_size": 1200,
+    "tolerance": 0.02,
+    "shrink": 0.5,
+    "prior": {
+      "freshness": 0.2,
+      "information_gain": 0.3,
+      "evidence": 0.25,
+      "author": 0.15,
+      "discussion": 0.1
+    },
+    "argmax": {
+      "weights": {
+        "freshness": 0.2,
+        "information_gain": 0.5,
+        "evidence": 0.2,
+        "author": 0.1,
+        "discussion": 0.1
+      },
+      "rho": 0.8253,
+      "dist_to_prior": 0.6
+    },
+    "chosen": {
+      "weights": {
+        "freshness": 0.1905,
+        "information_gain": 0.381,
+        "evidence": 0.2143,
+        "author": 0.119,
+        "discussion": 0.0952
+      },
+      "rho": 0.7822,
+      "top5_avg_label": 2.8,
+      "top5_avg_votes": 752.4,
+      "rho_vs_votes": -0.4076
+    },
+    "baseline_votes_only": {
+      "rho": -0.6831
+    },
+    "prior_metrics": {
+      "rho": 0.7822,
+      "top5_avg_label": 2.8,
+      "top5_avg_votes": 752.4
+    },
+    "top": [
+      {
+        "F": 0.4,
+        "I": 0.3,
+        "E": 0.2,
+        "A": 0.4,
+        "C": 0.0,
+        "rho": 0.8253,
+        "top5_label": 2.8,
+        "dist": 0.6
+      },
+      {
+        "F": 0.5,
+        "I": 0.5,
+        "E": 0.2,
+        "A": 0.4,
+        "C": 0.0,
+        "rho": 0.8253,
+        "top5_label": 2.8,
+        "dist": 0.9
+      },
+      {
+        "F": 0.1,
+        "I": 0.2,
+        "E": 0.2,
+        "A": 0.3,
+        "C": 0.0,
+        "rho": 0.821,
+        "top5_label": 2.8,
+        "dist": 0.5
+      },
+      {
+        "F": 0.2,
+        "I": 0.2,
+        "E": 0.2,
+        "A": 0.5,
+        "C": 0.0,
+        "rho": 0.821,
+        "top5_label": 2.8,
+        "dist": 0.6
+      },
+      {
+        "F": 0.2,
+        "I": 0.3,
+        "E": 0.2,
+        "A": 0.5,
+        "C": 0.0,
+        "rho": 0.821,
+        "top5_label": 2.8,
+        "dist": 0.5
+      },
+      {
+        "F": 0.2,
+        "I": 0.4,
+        "E": 0.3,
+        "A": 0.5,
+        "C": 0.0,
+        "rho": 0.821,
+        "top5_label": 2.8,
+        "dist": 0.6
+      }
+    ],
+    "constraints": {
+      "information_gain_min": 0.2,
+      "evidence_min": 0.15,
+      "author_min": 0.1,
+      "discussion_max": 0.2,
+      "freshness_min": 0.1
+    },
+    "caveat": "18 篇标注只能证明方向（点赞与信息价值负相关），不足以拟合 5 个权重；已向先验收缩 50%，并施加产品约束。"
+  }
+}

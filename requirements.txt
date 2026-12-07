@@ -1,0 +1,8 @@
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+requests>=2.31
+pydantic==2.14.4
+
+# test only
+pytest==9.2.0
+httpx2

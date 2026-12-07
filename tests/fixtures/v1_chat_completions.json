@@ -1,0 +1,16 @@
+{
+  "id": "chatcmpl-c9730260-9d6d-42ff-b416-54a69fefebad",
+  "object": "chat.completion",
+  "created": 1796373450,
+  "model": "zhida-fast-1p5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "当前 AI 领域最受关注的技术方向是**AI Agent（智能体）**，即让 AI 从被动回答问题走向自主规划任务、调用工具、执行操作并根据结果动态调整的“行动型”智能系统。"
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}

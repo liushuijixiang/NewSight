@@ -1,0 +1,32 @@
+[
+ {
+  "raw": "<p>这是一段文字，包含标点。</p>",
+  "norm": "这是一段文字 包含标点",
+  "sha": "bb777cf516a27acbb57fc6e85a92b2cc520b63b0abbb7a48d48e5beeabd12926"
+ },
+ {
+  "raw": "<div><p>先说结论：短期冲击有限！！！</p><br/><p>依据是三点：第一，份额不足 1%；第二，产能可转移。</p></div>",
+  "norm": "先说结论 短期冲击有限 依据是三点 第一 份额不足 1 第二 产能可转移",
+  "sha": "8c961cdb06dd44eec857defdb5b0680c3671cdc10ed5e7ef89d911900dda5c3e"
+ },
+ {
+  "raw": "<p>参考：https://example.com/report-2025 与公司公告。</p>",
+  "norm": "参考 https example com report 2025 与公司公告",
+  "sha": "d020db3da8f56def1b761203b27f552da81156ee2a1e2e1c858a3cddfd359c18"
+ },
+ {
+  "raw": "<p>Hello, World! 这是 Mixed 中英 文本 2025 年 12 月。</p>",
+  "norm": "hello world 这是 mixed 中英 文本 2025 年 12 月",
+  "sha": "b27e5468341304b25051838ef528b8d5d6fd516dcef412dd3bd7370fa0317416"
+ },
+ {
+  "raw": "<p>符号：— “引号” … 全角！？以及　全角空格</p>",
+  "norm": "符号 引号 全角 以及 全角空格",
+  "sha": "9b671abb54478d168333aca82a48f734435406e836fc3bfedc7e5c2271863167"
+ },
+ {
+  "raw": "",
+  "norm": "",
+  "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ }
+]
